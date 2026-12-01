@@ -141,7 +141,7 @@ def create_app():
         if request.blueprint in LOGIN_REQUIRED_BLUEPRINTS and not session.get("user"):
             return redirect(url_for("auth.login"))
 
-        register_pages(app)
+    register_pages(app)
 
     for blueprint, prefix in BLUEPRINTS:
         app.register_blueprint(blueprint, url_prefix=prefix)
