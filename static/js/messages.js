@@ -280,6 +280,12 @@
 
       const mine = m.sender_id === me.id;
       const row = makeEl("div", `msg-row ${mine ? "is-mine" : "is-theirs"}`);
+      // Added by Aniya Hopson 12/2/26 - shows which listing a message is about
+      if (m.listing_id && m.listing_title) {
+        const about = makeEl("a", "msg-note", `About: ${m.listing_title}`);
+        about.href = `/listings/${m.listing_id}`;
+        row.append(about);
+      }
       const bubble = makeEl("p", "msg-bubble", m.body);
       bubble.title = new Date(m.created_at).toLocaleString("en-US");
       row.append(bubble);

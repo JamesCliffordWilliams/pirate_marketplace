@@ -32,6 +32,7 @@ from services.storefront_service import (
 )
 
 from models.storefront_model import get_active_storefronts, get_storefront_by_id  # Updated by Day E 3/22/26
+from utils.current_user import get_session_user  # Added by Aniya Hopson 12/2/26
 
 # API blueprint
 storefront_bp = Blueprint("storefront_bp", __name__, url_prefix="/api/storefronts")

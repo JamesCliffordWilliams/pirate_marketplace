@@ -13,29 +13,16 @@ It processes requests, calls service methods, and returns JSON responses.
 
 from flask import Blueprint, request, jsonify
 from services.purchase_service import PurchaseService
+from utils.current_user import get_session_user  # Added by Aniya Hopson 12/2/26
 
 purchase_bp = Blueprint('purchase', __name__, url_prefix="/api")
 purchase_service = PurchaseService()
 
 
 def get_current_user():
-    """
-    Temporary user identity method (until real auth is connected):
-    Read user from headers.
-
-    Required header for protected routes:
-      X-User-Id: <int>
-    """
-    user_id = request.headers.get("X-User-Id")
-    role = request.headers.get("X-User-Role", "user")
-
-    if not user_id:
-        return None
-
-    try:
-        return {"id": int(user_id), "role": role}
-    except Exception:
-        return None
+    # Updated by Aniya Hopson 12/2/26 - reads the logged-in user from the session instead of
+    # the X-User-Id / X-User-Role headers, which anyone could fake
+    return get_session_user()
 
 
 @purchase_bp.route('/purchases', methods=['POST'])
