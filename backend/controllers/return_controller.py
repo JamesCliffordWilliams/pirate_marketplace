@@ -8,24 +8,15 @@ from flask import Blueprint, jsonify, render_template, request, redirect, url_fo
 
 from services.return_service import create_return_service
 
+from utils.current_user import get_session_user  # Added by Aniya Hopson 12/2/26
+
 returns_bp = Blueprint("returns_bp", __name__)
 
 
 def get_current_user():
-    header_user_id = request.headers.get("X-User-Id")
-    header_role = request.headers.get("X-User-Role", session.get("role", "user"))
-
-    if header_user_id:
-        try:
-            return {"id": int(header_user_id), "role": header_role}
-        except Exception:
-            return None
-
-    if session.get("user_id"):
-        return {"id": int(session["user_id"]), "role": session.get("role", "user")}
-
-    return None
-
+    # Updated by Aniya Hopson 12/2/26 - reads the logged-in user from the session instead of
+    # the X-User-Id / X-User-Role headers, which anyone could fake
+    return get_session_user()
 
 @returns_bp.get("/returns")
 def returns_page():

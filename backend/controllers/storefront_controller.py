@@ -4,7 +4,7 @@
 # Updated by Day Ekoi - Iteration 4 3/25/26
 # Updated by Day Ekoi - Iteration 5 - 4/20/26 - added edit storefront route, create listing route, S3 image upload endpoint, fixed session key
 # Updated by James Williams - 10/26/26 - added the product page route at /listings/<id>
-
+# Updated by Aniya Hopson - 12/2/26 - added import for user session
 """
 storefront_controller.py
 
@@ -21,6 +21,7 @@ Functions:
 
 from flask import Blueprint, request, jsonify, render_template
 from models.review_model import get_review_summary, has_completed_purchase, save_review  # James Williams 11/14/26
+from utils.current_user import get_session_user  # Added by Aniya Hopson 12/2/26
 
 from services.storefront_service import (
     create_storefront_service,
@@ -40,26 +41,9 @@ storefront_pages_bp = Blueprint("storefront_pages_bp", __name__)
 
 
 def get_current_user():
-    """
-    Temporary user identity method (until real auth is connected):
-    Read user from headers.
-
-    Required header for protected routes:
-      X-User-Id: <int>
-
-    Optional:
-      X-User-Role: user|admin
-    """
-    user_id = request.headers.get("X-User-Id")
-    role = request.headers.get("X-User-Role", "user")
-
-    if not user_id:
-        return None
-
-    try:
-        return {"id": int(user_id), "role": role}
-    except Exception:
-        return None
+    # Updated by Aniya Hopson 12/2/26 - reads the logged-in user from the session instead of
+    # the X-User-Id / X-User-Role headers, which anyone could fake
+    return get_session_user()
 
 
 #_________________________________________________________
