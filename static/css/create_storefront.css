@@ -1,7 +1,7 @@
 /*
     create_storefront.css
 
-    The Vault Campus Marketplace 
+    Pirate Market
     CSC 405 Sp 26'
     Created by Day Ekoi - Iteration 5
     3/22/2026
@@ -53,14 +53,14 @@ body {
 }
 
 
-/* branding block: holds vault title + subtitle */
+/* branding block: holds Pirate Market title + subtitle */
 .brand-block {
     display: flex;
     flex-direction: column;
 }
 
 
-/* main vault title styling */
+/* main Pirate Market title styling */
 .brand-title {
     font-size: 3.6rem;
     font-weight: 800;

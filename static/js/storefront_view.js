@@ -1,7 +1,7 @@
 /*
     storefront_view.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by Day Ekoi - Iteration 4
     3/22/2026
@@ -59,7 +59,7 @@ All store text is added as plain text.
             const img = el("img");
             img.src = url;
             img.alt = "";
-            img.addEventListener("error", () => VaultListingCard.dropCoverPhoto(img), { once: true });
+            img.addEventListener("error", () => PirateListingCard.dropCoverPhoto(img), { once: true });
             cover.appendChild(img);
         });
     }
@@ -87,7 +87,7 @@ All store text is added as plain text.
         const sorted = listings.slice();
         if (sortSelect.value === "price_asc") sorted.sort((a, b) => Number(a.price) - Number(b.price));
         if (sortSelect.value === "price_desc") sorted.sort((a, b) => Number(b.price) - Number(a.price));
-        const tiles = await Promise.all(sorted.map((item) => VaultListingCard.create(item, { ...viewer, showStorefront: false })));
+        const tiles = await Promise.all(sorted.map((item) => PirateListingCard.create(item, { ...viewer, showStorefront: false })));
         grid.setAttribute("aria-busy", "false");
         grid.replaceChildren(...tiles);
     }
@@ -98,7 +98,7 @@ All store text is added as plain text.
             const [storeResponse, listResponse, wishlistIds] = await Promise.all([
                 fetch(`/api/storefronts/${storefrontId}`),
                 fetch(`/api/storefronts/${storefrontId}/listings`),
-                VaultListingCard.getWishlistIdSet(userId)
+                PirateListingCard.getWishlistIdSet(userId)
             ]);
             if (!storeResponse.ok) {
                 document.getElementById("pageTitle").textContent = "Storefront not found";
@@ -133,7 +133,7 @@ All store text is added as plain text.
                 await navigator.share({ title: document.title, url });
             } else {
                 await navigator.clipboard.writeText(url);
-                VaultListingCard.showToast("Link copied");
+                PirateListingCard.showToast("Link copied");
             }
         } catch (_error) {
             // the shopper closed the share sheet

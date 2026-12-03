@@ -1,4 +1,4 @@
-# The Vault Campus Marketplace
+# Pirate Market
 # Created by James Williams - 10/26/26 - keeps database tests off production
 #
 # This skips database tests unless DB_HOST is a local database, since the

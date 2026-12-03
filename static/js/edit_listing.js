@@ -1,7 +1,7 @@
 /*
     edit_listing.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Updated by Day Ekoi - Iteration 5 4/22/26
     - One Size mode: loads correctly from existing data
@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             showError("formError", error.message || "Your changes weren't fully saved. Try again.");
             return;
         }
-        VaultListingCard.showToast("Changes saved");
+        PirateListingCard.showToast("Changes saved");
         window.setTimeout(() => { window.location.href = "/storefronts/dashboard"; }, 700);
         return true;
     }));

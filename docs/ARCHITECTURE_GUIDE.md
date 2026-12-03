@@ -1,11 +1,11 @@
-# The Vault Marketplace
+# Pirate Market
 ## Application Architecture and System Flow Guide
 
 ## 1. Purpose of This Document
 
-This document explains how The Vault works as a complete software system. It is intended to provide enough information to create an architecture diagram, presentation, or technical report.
+This document explains how Pirate Market works as a complete software system. It is intended to provide enough information to create an architecture diagram, presentation, or technical report.
 
-The Vault is a campus marketplace for Hampton University students. Sellers create storefronts and listings. Buyers browse products, save products to wishlists, add products to a cart, complete an in-person checkout, and submit return requests. Administrators moderate the marketplace.
+Pirate Market is a campus marketplace for Hampton University students. Sellers create storefronts and listings. Buyers browse products, save products to wishlists, add products to a cart, complete an in-person checkout, and submit return requests. Administrators moderate the marketplace.
 
 The application is a server-rendered Flask web application with JavaScript-enhanced pages. The backend uses a layered architecture:
 
@@ -104,7 +104,7 @@ Startup sequence:
 2. Flask imports the controller blueprints.
 3. `create_app()` creates the Flask application.
 4. The application sets a Flask secret key.
-5. `create_vault_tables()` attempts to create or migrate database tables.
+5. `create_pirate_market_tables()` attempts to create or migrate database tables.
 6. Root page routes are registered.
 7. Controller blueprints are registered.
 8. The application exposes the resulting Flask object as `app`.
@@ -1155,7 +1155,7 @@ These notes explain why the diagram may show duplicate or disconnected-looking p
 
 ## 18. Short Explanation for a Presentation
 
-The Vault is a Flask marketplace application organized into frontend, controller, service, model, and database layers. A user interacts with HTML pages enhanced by JavaScript. JavaScript calls Flask API routes, controllers validate the request and identify the user, services enforce marketplace rules, and model functions execute SQL against PostgreSQL. Storefront and listing images are uploaded to Amazon S3, while only their URLs are saved in the database.
+Pirate Market is a Flask marketplace application organized into frontend, controller, service, model, and database layers. A user interacts with HTML pages enhanced by JavaScript. JavaScript calls Flask API routes, controllers validate the request and identify the user, services enforce marketplace rules, and model functions execute SQL against PostgreSQL. Storefront and listing images are uploaded to Amazon S3, while only their URLs are saved in the database.
 
 The central business relationship is that users own storefronts, storefronts contain listings, and listings can have images and size-specific inventory. Buyers interact with listings through wishlists, carts, orders, and returns. Administrators use a protected dashboard to moderate users, listings, storefronts, and return requests.
 

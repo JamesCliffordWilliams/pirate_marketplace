@@ -1,4 +1,4 @@
-# The Vault Campus Marketplace
+# Pirate Market
 # Created by James Williams - 10/26/26 - throwaway database schema for the database tests
 #
 # This builds all the app tables inside a new, separate Postgres schema and
@@ -30,9 +30,9 @@ class ThrowawaySchema:
         os.environ["PGOPTIONS"] = f"-c search_path={self.name}"
 
         if init_tables:
-            from init_db import create_vault_tables
+            from init_db import create_pirate_market_tables
             with contextlib.redirect_stdout(io.StringIO()) as out:
-                create_vault_tables()
+                create_pirate_market_tables()
             if "SCHEMA ERROR" in out.getvalue():
                 raise RuntimeError(out.getvalue())
         return self

@@ -17,7 +17,7 @@
     const madeToOrder = page.dataset.madeToOrder === "true";
     const title = page.dataset.title;
 
-    VaultListingCard.trackDetailView(listingId, userId);
+    PirateListingCard.trackDetailView(listingId, userId);
 
     // ---------- photos ----------
     const mainPhoto = document.getElementById("galleryMain");
@@ -90,16 +90,16 @@
         addButton.disabled = true;
         addButton.textContent = "Adding…";
         try {
-            await VaultListingCard.addToBag({
+            await PirateListingCard.addToBag({
                 listingId,
                 title,
                 price: page.dataset.price,
                 size: size.value,
                 quantity: Number(qtyInput.value)
             });
-            VaultListingCard.showToast(`Added to bag: ${title}${size.value === "One Size" ? "" : `, size ${size.value}`}`);
+            PirateListingCard.showToast(`Added to bag: ${title}${size.value === "One Size" ? "" : `, size ${size.value}`}`);
         } catch (error) {
-            VaultListingCard.showToast(error.message, "error");
+            PirateListingCard.showToast(error.message, "error");
         } finally {
             addButton.disabled = false;
             addButton.textContent = "Add to bag";
@@ -115,7 +115,7 @@
     }
 
     if (userId) {
-        VaultListingCard.getWishlistIdSet(userId).then((ids) => renderSaved(ids.has(String(listingId))));
+        PirateListingCard.getWishlistIdSet(userId).then((ids) => renderSaved(ids.has(String(listingId))));
     }
 
     // ---------- reviews (James Williams 11/14/26) ----------
@@ -155,10 +155,10 @@
         const save = saveButton.getAttribute("aria-pressed") !== "true";
         saveButton.disabled = true;
         try {
-            await VaultListingCard.setSaved(listingId, userId, save);
+            await PirateListingCard.setSaved(listingId, userId, save);
             renderSaved(save);
         } catch (error) {
-            VaultListingCard.showToast(error.message, "error");
+            PirateListingCard.showToast(error.message, "error");
         } finally {
             saveButton.disabled = false;
         }

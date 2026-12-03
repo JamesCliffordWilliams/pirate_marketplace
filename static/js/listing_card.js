@@ -1,7 +1,7 @@
 /*
     listing_card.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by James Williams - 10/26/26
     Moved out of storefront_view.js, the original card code is by Day Ekoi (Iterations 4-5)
@@ -350,7 +350,7 @@ Works with:
         if (cover) cover.dataset.count = String(Math.min(cover.querySelectorAll("img").length, 3));
     }
 
-    window.VaultListingCard = {
+    window.PirateListingCard = {
         create,
         skeletonCards,
         dropCoverPhoto,

@@ -88,7 +88,7 @@
     async function loadSaved() {
         const status = document.getElementById("wishlistEmptyState");
         const container = document.getElementById("wishlistItemsContainer");
-        const user = await VaultListingCard.getCurrentSessionUser();
+        const user = await PirateListingCard.getCurrentSessionUser();
         const userId = user ? user.id : null;
         try {
             const res = await fetch("/api/wishlist", { headers: { "X-User-Id": String(userId || "") } });
@@ -102,7 +102,7 @@
             status.hidden = true;
             const wishlistIds = new Set(items.map((item) => String(item.listing_id || item.id)));
             // The listing's photo, title and price come inside item.listing
-            const tiles = await Promise.all(items.map((item) => VaultListingCard.create({
+            const tiles = await Promise.all(items.map((item) => PirateListingCard.create({
                 ...item,
                 ...(item.listing || {}),
                 id: item.listing_id || item.id,

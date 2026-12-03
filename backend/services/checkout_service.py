@@ -1,4 +1,4 @@
-# The Vault Campus Marketplace
+# Pirate Market
 # CSC 405 Sp 26'
 # Updated by Day Ekoi - 4/22/26
 #updated by Aniya Hopson - 10/25/26 ( stock and order are saved tg)
