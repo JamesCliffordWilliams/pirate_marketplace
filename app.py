@@ -160,4 +160,5 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Debug mode is off unless FLASK_DEBUG is set to 1/true/yes, so a live server never shows the debugger
+    app.run(debug=os.getenv("FLASK_DEBUG", "").strip().lower() in ("1", "true", "yes"))
