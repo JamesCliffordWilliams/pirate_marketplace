@@ -1,7 +1,7 @@
 /*
 create_listing.js
 
-The Vault Campus Marketplace
+Pirate Market
 CSC 405 Sp 26
 Created by Elali McNair - Iteration 4
 Updated by Day Ekoi - Iteration 5 4/9/26
@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const result = await response.json().catch(() => ({}));
 
       if (response.ok) {
-        VaultListingCard.showToast("Listing published");
+        PirateListingCard.showToast("Listing published");
         window.setTimeout(() => {
           window.location.href = result.id ? `/listings/${result.id}` : "/my-storefront";
         }, 900);

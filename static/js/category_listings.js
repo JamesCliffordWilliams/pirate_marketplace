@@ -1,7 +1,7 @@
 /*
     category_listings.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by James Williams - 10/26/26
 
@@ -180,7 +180,7 @@ Works with:
     async function load(state, options = {}) {
         const token = ++requestToken;
         grid.setAttribute("aria-busy", "true");
-        grid.replaceChildren(...VaultListingCard.skeletonCards(8));
+        grid.replaceChildren(...PirateListingCard.skeletonCards(8));
         if (options.scroll) scrollToGridTop();
 
         try {
@@ -191,7 +191,7 @@ Works with:
             });
             const [response, viewer] = await Promise.all([
                 fetch(`/api/categories/${encodeURIComponent(slug)}/listings?${params.toString()}`),
-                VaultListingCard.getViewer(root)
+                PirateListingCard.getViewer(root)
             ]);
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
@@ -213,7 +213,7 @@ Works with:
                 return;
             }
 
-            const cards = await Promise.all(listings.map((item) => VaultListingCard.create(item, {
+            const cards = await Promise.all(listings.map((item) => PirateListingCard.create(item, {
                 wishlistIds: viewer.wishlistIds,
                 currentUserId: viewer.userId
             })));

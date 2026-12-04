@@ -1,7 +1,7 @@
 /*
     hot.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by James Williams - 10/26/26
 
@@ -31,7 +31,7 @@ Works with:
         return { page: "content", hot: hasHot ? "cards" : "collapsed", rising: hasRising ? "cards" : "collapsed" };
     }
 
-    window.VaultHot = { _internals: { sectionStates } };
+    window.PirateHot = { _internals: { sectionStates } };
 
     const root = document.getElementById("hotPage");
     if (!root) return;
@@ -62,8 +62,8 @@ Works with:
     function showLoading() {
         pageState.hidden = true;
         pageState.replaceChildren();
-        setSectionState("hot", "loading", VaultListingCard.skeletonCards(4));
-        setSectionState("rising", "loading", VaultListingCard.skeletonCards(4));
+        setSectionState("hot", "loading", PirateListingCard.skeletonCards(4));
+        setSectionState("rising", "loading", PirateListingCard.skeletonCards(4));
     }
 
     function showPageMessage(title, actions) {
@@ -109,7 +109,7 @@ Works with:
     }
 
     function buildCards(items, viewer) {
-        return Promise.all(items.map((item) => VaultListingCard.create(item, {
+        return Promise.all(items.map((item) => PirateListingCard.create(item, {
             wishlistIds: viewer.wishlistIds,
             currentUserId: viewer.userId
         })));
@@ -125,7 +125,7 @@ Works with:
 
         try {
             // skips the browser cache so we don't show something that already sold out
-            const [response, viewer] = await Promise.all([fetch("/api/hot", { cache: "no-cache" }), VaultListingCard.getViewer(root)]);
+            const [response, viewer] = await Promise.all([fetch("/api/hot", { cache: "no-cache" }), PirateListingCard.getViewer(root)]);
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }

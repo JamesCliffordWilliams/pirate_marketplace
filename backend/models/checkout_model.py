@@ -1,4 +1,4 @@
-# The Vault Campus Marketplace
+# Pirate Market
 # CSC 405 Sp 26'
 # Updated by Day Ekoi - 4/22/26 - rewrote to match orders/order_items schema
 #Updated by Aniya Hopson - 10/25/26 checkout saves the order and takes stock

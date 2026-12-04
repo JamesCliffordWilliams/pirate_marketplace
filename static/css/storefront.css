@@ -1,7 +1,7 @@
 /* 
     storefront.css
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by Day Ekoi - Iteration 4 - 3/18/2026-3/22/2026
     Updated by Day Ekoi - Iteration 5 - 4/20/26 - added lightbox overlay styles for storefront card image previews
@@ -29,11 +29,11 @@ it also ensures that each card looks correct once a storefront is created and it
 /* These are the navy and gold colors for the blue and gold redesign.
    Change them here to update every place that uses them. */
 :root {
-    --vault-navy: 11, 27, 51;   /* #0B1B33 as RGB numbers so we can add transparency */
-    --vault-gold: 212, 175, 55; /* #D4AF37 as RGB numbers so we can add transparency */
+    --pirate-navy: 11, 27, 51;   /* #0B1B33 as RGB numbers so we can add transparency */
+    --pirate-gold: 212, 175, 55; /* #D4AF37 as RGB numbers so we can add transparency */
     /* This darker navy matches the dimmed background image, so use it
        for anything that should blend into the page */
-    --vault-navy-deep: 0, 7, 19;
+    --pirate-navy-deep: 0, 7, 19;
 }
 
 * {
@@ -173,7 +173,7 @@ body {
     margin-bottom: 10px;
 }
 
-.vault-select, .vault-qty {
+.pirate-select, .pirate-qty {
     background: #000;
     color: #D4AF37;
     border: 1px solid #B8860B;
@@ -181,8 +181,8 @@ body {
     border-radius: 4px;
 }
 
-.vault-select { flex: 2; }
-.vault-qty { flex: 1; }
+.pirate-select { flex: 2; }
+.pirate-qty { flex: 1; }
 
 .add-bag-btn {
     width: 100%;
@@ -240,9 +240,9 @@ body {
     /* This fades the background behind the buttons instead of using a solid bar */
     background: linear-gradient(
         to top,
-        rgba(var(--vault-navy-deep), 0.95) 0%,
-        rgba(var(--vault-navy-deep), 0.85) 35%,
-        rgba(var(--vault-navy-deep), 0) 100%
+        rgba(var(--pirate-navy-deep), 0.95) 0%,
+        rgba(var(--pirate-navy-deep), 0.85) 35%,
+        rgba(var(--pirate-navy-deep), 0) 100%
     );
     z-index: 15;
     /* This lets clicks go through the faded part to the cards underneath.

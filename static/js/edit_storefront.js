@@ -1,7 +1,7 @@
 /*
     edit_storefront.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by Day Ekoi - Iteration 5 4/16/2026
     Updated by Day Ekoi - Iteration 5 - 4/20/26 - drag-drop zones, image preview thumbnails, preview_image_1-4 upload + pre-fill, existing preview image display
@@ -95,7 +95,7 @@ function configureStorefrontStatusButton(storefront, user) {
 
             window.location.href = "/storefronts/dashboard";
         } catch (error) {
-            VaultListingCard.showToast(error.message || `Couldn't ${action} the storefront.`, "error");
+            PirateListingCard.showToast(error.message || `Couldn't ${action} the storefront.`, "error");
         }
     };
 }
@@ -285,7 +285,7 @@ async function init() {
                 return;
             }
 
-            VaultListingCard.showToast("Changes saved");
+            PirateListingCard.showToast("Changes saved");
             window.setTimeout(() => { window.location.href = "/storefronts/dashboard"; }, 700);
             return true;
         }));

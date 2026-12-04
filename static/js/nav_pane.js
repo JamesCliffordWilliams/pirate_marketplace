@@ -1,7 +1,7 @@
 /*
 nav_pane.js
 
-  The Vault Campus Marketplace
+  Pirate Market
   CSC 405 Sp 26
   Created by James Williams - 10/26/26 (moved out of storefront.js, original code by Day Ekoi 3/22/26)
   Updated by James Williams - 10/26/26 - menu drawer for the new header, Esc or clicking outside closes it
