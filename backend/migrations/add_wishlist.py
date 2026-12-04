@@ -14,11 +14,14 @@ import argparse
 import json
 import os
 import sys
-from db import get_db_connection
 
 BACKEND_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if BACKEND_ROOT not in sys.path:
     sys.path.insert(0, BACKEND_ROOT)
+
+from db import get_connection
+
+
 
 
 # Arbitrary constant shared by every run of this migration
@@ -107,7 +110,7 @@ def _print_target():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Add the listing_interest table for the Hot page.")
+    parser = argparse.ArgumentParser(description="Add the wishlist table for the user.")
     parser.add_argument("--dry-run", action="store_true",
                         help="Run everything, print the summary, then ROLLBACK.")
     parser.add_argument("--yes", action="store_true",

@@ -3,6 +3,7 @@
 # Created for Wishlist feature by Elali McNair 3/3/26
 # The frontend protion of this code is not finished or implemented yet. Therfore, this code is not oporational or properly implemented yet.
 
+
 """
 models/wishlist_model.py
 
@@ -19,7 +20,7 @@ It will:
 - Check if item is in wishlist
 - Return results as dictionaries
 """
-
+import json
 from db import get_connection
 
 
@@ -198,3 +199,201 @@ def get_wishlist_item_by_id(wishlist_id):
             }
         }
     return None
+
+#Update by Madison Rickman - 11/28/26
+"""
+These functions are added to enable the adding, modification, and deletion of tags.
+"""
+
+
+def add_tag_to_item(user_id, listing_id, tag):
+    """
+    Adds a tag to user's wishlist item.
+    Returns the created wishlist item as a dictionary.
+    If already exists, returns the existing one.
+    """
+    conn = get_connection()
+    cur = conn.cursor()
+
+    query = """
+        UPDATE wishlist
+        SET tags = (
+        SELECT COALESCE(jsonb_agg(DISTINCT elem), '[]'::jsonb) 
+        FROM jsonb_array_elements(COALESCE(tags, '[]'::jsonb) || %(new_tag)s::jsonb) AS elem
+        )
+        WHERE user_id = %(user_id)s AND listing_id = %(listing_id)s
+        RETURNING user_id, listing_id, tags;
+    """
+
+    parameters = {
+        "new_tag": json.dumps([tag]),
+        "listing_id": listing_id,
+        "user_id": user_id
+    }
+
+    try:
+        cur.execute(query, parameters)
+        row = cur.fetchone()
+        conn.commit()
+
+    except Exception as e:
+        print("An error occured: ", e)
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()
+
+    if row:
+        return {
+            "user_id": row[0],
+            "listing_id": row[1],
+            "tags": row[2],
+        }
+    return None
+
+
+def remove_tag_from_item(user_id, listing_id, tag):
+    """
+    Removes a tag from an item in the user's wishlist.
+    Returns True if removed, False if not found.
+    """
+    conn = get_connection()
+    cur = conn.cursor()
+
+    query = """
+        UPDATE wishlist
+        SET tags = tags - %(tag_to_remove)s
+        WHERE user_id = %(user_id)s AND listing_id = %(listing_id)s
+        AND COALESCE(tags, '[]'::jsonb) ? %(tag_to_remove)s;
+    """
+
+    parameters = {
+            "tag_to_remove": tag,
+            "listing_id": listing_id,
+            "user_id": user_id
+        }
+
+    try:
+        cur.execute(query, parameters)
+        deleted = cur.rowcount > 0
+        conn.commit()
+        return deleted
+    except Exception as e:
+        print("An error has occured: ", e)
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()
+
+    
+
+
+def update_tag_on_item(user_id, old_tag, new_tag):
+    """
+    Updates a given tag on every item in the user's wishlist.
+    Returns True if successful, False if unsuccessful.
+    """
+    success = False
+
+    query = """
+    UPDATE wishlist
+    SET tags = (
+    SELECT COALESCE(jsonb_agg(DISTINCT elem), '[]'::jsonb) 
+    FROM jsonb_array_elements((tags - %(old_tags)s) || %(new_tags)s::jsonb) AS elem
+    
+    )
+    WHERE user_id = %(user_id)s
+    AND COALESCE(tags, '[]'::jsonb) ? %(old_tags)s;
+    """
+
+    parameters = {
+        "user_id": user_id,
+        "old_tag": old_tag,
+        "new_tag": new_tag
+    }
+
+    all_items_tagged = get_tagged_items(user_id, old_tag)
+
+    try:
+        for i in all_items_tagged:
+            remove_tag_from_item(i["user_id"], i["listing_id"], old_tag)
+            add_tag_to_item(i["user_id"], i["listing_id"], new_tag)
+        success = True
+    except Exception as e:
+        print("An error has occured: ", e)   
+
+    return success
+
+def get_tagged_items(user_id, tag):
+    """
+    Retrieves all items with a given tag in the user's wishlist.
+    """
+    conn = get_connection()
+    cur = conn.cursor()
+
+    query = """
+        SELECT user_id, listing_id, tags
+        FROM wishlist
+        WHERE user_id = %(user_id)s AND COALESCE(tags, '[]'::jsonb) ? %(searched_tag)s;
+    """
+
+    parameters = {
+            "searched_tag": tag,
+            "user_id": user_id
+        }
+
+   
+    try:
+        cur.execute(query, parameters)
+        rows = cur.fetchall()
+        return [
+           { 
+            "user_id": row[0],
+            "listing_id": row[1],
+            "tag": row[2],
+        }
+        for row in rows
+        ]
+    except Exception as e:
+        print("An exception has occured: ", e)
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()
+
+
+def get_all_tags(user_id):
+    """
+    Retrieves all tags in the user's wishlist.
+    """
+    conn = get_connection()
+    cur = conn.cursor()
+
+    query = """
+        SELECT DISTINCT element
+        FROM wishlist, jsonb_array_elements_text(COALESCE(tags, '[]'::jsonb)) AS element
+        WHERE user_id = %(user_id)s
+        ORDER BY element ASC;
+    """
+
+    parameters = {
+            "user_id": user_id
+        }
+   
+    try:
+        cur.execute(query, parameters)
+        rows = cur.fetchall()
+        return [i[0] for i in rows]
+    
+    except Exception as e:
+        print("An exception has occured: ", e)
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()
+
+
