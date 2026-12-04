@@ -3,7 +3,7 @@ from flask import Blueprint, request, session, redirect, url_for, render_templat
 from services.auth_services import AuthService
 from config.db import get_connection
 from services.interest_service import track_interest  # Added by James Williams 10/26/26
-from services.password_reset_service import PasswordResetService  # Added by Aniya Hopson 11/10/26
+from services.password_reset_service import PasswordResetService, TOKEN_LIFETIME_MINUTES  # Added by Aniya Hopson 11/10/26
 from utils.email_sender import send_password_reset_email  # Added by Aniya Hopson 11/10/26
 
 auth_bp = Blueprint('auth', __name__)
@@ -382,7 +382,7 @@ def clear_failures(conn, username, ip):
 # Same message whether or not the email has an account, so no one can use this page
 # to find out which emails are signed up
 RESET_SENT_MESSAGE = ("If that email belongs to a Pirate Market account, we sent a link to reset "
-                      "your password. The link expires in 15 minutes.")
+                      f"your password. The link expires in {TOKEN_LIFETIME_MINUTES} minutes.")
 RESET_BAD_LINK_MESSAGE = "That reset link is invalid or has expired. Request a new one below."
 MIN_PASSWORD_LENGTH = 8
 
