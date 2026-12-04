@@ -365,4 +365,35 @@ def get_tagged_items(user_id, tag):
         conn.close()
 
 
+def get_all_tags(user_id):
+    """
+    Retrieves all tags in the user's wishlist.
+    """
+    conn = get_connection()
+    cur = conn.cursor()
+
+    query = """
+        SELECT DISTINCT element
+        FROM wishlist, jsonb_array_elements_text(COALESCE(tags, '[]'::jsonb)) AS element
+        WHERE user_id = %(user_id)s
+        ORDER BY element ASC;
+    """
+
+    parameters = {
+            "user_id": user_id
+        }
+   
+    try:
+        cur.execute(query, parameters)
+        rows = cur.fetchall()
+        return [i[0] for i in rows]
+    
+    except Exception as e:
+        print("An exception has occured: ", e)
+        conn.rollback()
+        raise
+    finally:
+        cur.close()
+        conn.close()
+
 
