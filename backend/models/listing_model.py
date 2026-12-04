@@ -767,8 +767,21 @@ def delete_listing_image(image_id):
     conn = get_connection()
     cur = conn.cursor()
 
-    cur.execute("DELETE FROM listing_images WHERE id = %s;", (image_id,))
-    deleted = cur.rowcount > 0
+    #When the image is deleted, get the listing_id
+    cur.execute("DELETE FROM listing_images WHERE id = %s RETURNING listing_id;", (image_id,))
+    row = cur.fetchone()
+    deleted = row is not None
+
+    #If deleted, check if the image has a primary photo. If it doesn't, set the next oldest image to be the new primary 
+    if deleted:
+        cur.execute("""
+            UPDATE listing_images SET is_primary = TRUE
+            WHERE id = (SELECT id FROM listing_images WHERE listing_id = %s
+                        ORDER BY created_at ASC, id ASC LIMIT 1)
+            AND NOT EXISTS (SELECT 1 FROM listing_images
+                            WHERE listing_id = %s AND is_primary = TRUE);
+        """, (row[0], row[0]))
+    
     conn.commit()
 
     cur.close()

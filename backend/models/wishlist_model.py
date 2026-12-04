@@ -69,7 +69,8 @@ def get_wishlist_by_user_id(user_id):
                l.title, l.description, l.price, l.fulfillment_type, l.status,
                s.brand_name, s.logo_url,
                (SELECT li.image_url FROM listing_images li
-                WHERE li.listing_id = l.id AND li.is_primary = TRUE
+                WHERE li.listing_id = l.id 
+                ORDER BY COALESCE(li.is_primary, FALSE) DESC, li.created_at ASC, li.id ASC
                 LIMIT 1) AS image_url,
                l.is_made_to_order
         FROM wishlist w

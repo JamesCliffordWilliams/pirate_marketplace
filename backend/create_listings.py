@@ -1,4 +1,6 @@
 # By Elali McNair - Iteration 4
+
+
 """
 create_listings.py
 
@@ -10,21 +12,47 @@ Run this script manually when:
 - Testing storefront views with real data
 """
 
+#Edited to enable local image hosting - Madison Rickman
+"""
+The image hosting is intended to reach a json file named Local_images that exists on the same folder level as create_listings.
+The json file is assumed to have a list inside of an object as such: {"example_list": ["item_1", "item_n"]}
+The code assumes that the path to the images has been hardcoded correctly in this file, and if it cannot find it, then it moves on
+"""
+
+from pathlib import Path
+import json
+import random
 from db import get_connection
 
 
 def create_listings_for_storefronts():
     conn = get_connection()
     cur = conn.cursor()
+    script_dir = Path(__file__).parent
 
     try:
         # Query all active storefronts
         cur.execute("SELECT id FROM storefronts WHERE is_active = TRUE;")
         storefront_ids = [row[0] for row in cur.fetchall()]
+        print("Current storefronts", storefront_ids)
 
         if not storefront_ids:
-            print("No active storefronts found. Run mock_data.py first to create storefronts.")
+            print("No active storefronts found. Run create_storefront.py first to create storefronts.")
             return
+
+        images_list = []
+
+        try:
+            config_path = script_dir / "Local_images.json"
+            with open(config_path, "r") as file:
+                data = json.load(file)
+                images_list = data["Local_images_list"]
+                
+
+        except Exception as e:
+            print("Could not find local images: ", e)
+
+
 
         # For each storefront, create 1 listing
         for i, storefront_id in enumerate(storefront_ids):
@@ -54,13 +82,26 @@ def create_listings_for_storefronts():
                 listing_id = row[0]
 
                 # Add a primary image
-                cur.execute(
-                    """
-                    INSERT INTO listing_images (listing_id, image_url, is_primary)
-                    VALUES (%s, %s, %s);
-                    """,
-                    (listing_id, f"https://example.com/listing-{listing_id}.png", True),
-                )
+                #If images_list was not successfuly populated, use dummy line of code
+                #Otherwise, use an image from the list
+                if not images_list:
+                    cur.execute(
+                        """
+                        INSERT INTO listing_images (listing_id, image_url, is_primary)
+                        VALUES (%s, %s, %s);
+                        """,
+                        (listing_id, f"https://example.com/listing-{listing_id}.png", True),
+                    )
+                else:
+                    image = random.choice(images_list)
+                    print("Current image: ", image)
+                    cur.execute(
+                        """
+                        INSERT INTO listing_images (listing_id, image_url, is_primary)
+                        VALUES (%s, %s, %s);
+                        """,
+                        (listing_id, image, True),
+                    )
 
                 # Add sizes
                 sizes = [("S", 2), ("M", 3), ("L", 3), ("XL", 2)]
