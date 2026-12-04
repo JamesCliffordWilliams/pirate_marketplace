@@ -19,7 +19,7 @@ try:
         password=os.getenv('DB_PASSWORD'),
         port=os.getenv('DB_PORT')
     )
-    print("SUCCESS: Your laptop is authorized. You have access to The Vault!")
+    print("SUCCESS: Your laptop is authorized. You have access to Pirate Market!")
     conn.close()
 except Exception as e:
     print(f"CONNECTION FAILED: {e}")

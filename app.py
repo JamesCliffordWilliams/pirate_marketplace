@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 import sys
 from datetime import timedelta
 
+
 from flask import Flask, render_template, redirect, request, url_for, session
 load_dotenv()
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "backend"))    # ← NEW LINE 2
@@ -15,7 +16,7 @@ from controllers.checkout_controller import checkout_bp
 from controllers.category_controller import category_bp, category_pages_bp  # Added by James Williams 10/26/26
 from controllers.hot_controller import hot_bp, hot_pages_bp  # Added by James Williams 10/26/26
 from controllers.order_controllers import orders_bp  # Added by Aniya Hopson 10/27/26
-from init_db import create_vault_tables
+from init_db import create_pirate_market_tables
 from controllers.listing_controller import listing_bp
 from controllers.message_controller import message_bp
 from controllers.purchase_controller import purchase_bp
@@ -97,10 +98,16 @@ def create_app():
 
     # Added by James Williams 10/26/26 - limits upload size and shows a clear message if it's too big
     app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024
+    #Added by Cletus Hyacinth - This is the oversized input protection
+    app.config["MAX_FORM_MEMORY_SIZE"] = 500_000
+    app.config["MAX_FORM_PARTS"] = 100
 
+    #Updated by Cletus Hyacinth
     @app.errorhandler(413)
     def upload_too_large(_error):
-        return {"error": "That upload is too large. Photos must add up to less than 32 MB."}, 413
+        return {"error": "Request exceeds allowed size or form limits."}, 413
+
+
 
     # Added by James Williams 10/26/26 - adds the file's last saved time to static links
     # so browsers load the new CSS and JS after a deploy
@@ -160,4 +167,5 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Debug mode is off unless FLASK_DEBUG is set to 1/true/yes, so a live server never shows the debugger
+    app.run(debug=os.getenv("FLASK_DEBUG", "").strip().lower() in ("1", "true", "yes"))

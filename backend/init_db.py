@@ -403,7 +403,7 @@ SCHEMA_STEPS = [
 ]
 
 # Updated by Billy Anders - split create_wallet_tables into individual functions.
-def create_vault_tables():
+def create_pirate_market_tables():
     conn = get_db_connection()
     try:
         with conn.cursor() as cur:
@@ -432,7 +432,7 @@ def create_vault_tables():
 # Updated by Billy Anders
 if __name__ == "__main__":
     try:
-        create_vault_tables()
+        create_pirate_market_tables()
     except Exception as e:
         print(f"SCHEMA ERROR: {e}", file=sys.stderr)
         sys.exit(1)

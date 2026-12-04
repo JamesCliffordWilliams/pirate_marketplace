@@ -1,7 +1,7 @@
 /*
 storefront.js
 
-  The Vault Campus Marketplace
+  Pirate Market
   CSC 405 Sp 26
   Created by Day Ekoi - Iteration 4
   Date: 3/18/2026 - 3/22/2026
@@ -60,7 +60,7 @@ are added as plain text, never as HTML.
       img.src = url;
       img.alt = "";
       img.loading = "lazy";
-      img.addEventListener("error", () => VaultListingCard.dropCoverPhoto(img), { once: true });
+      img.addEventListener("error", () => PirateListingCard.dropCoverPhoto(img), { once: true });
       cover.appendChild(img);
     });
 

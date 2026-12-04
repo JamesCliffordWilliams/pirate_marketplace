@@ -1,4 +1,4 @@
-# The Vault Campus Marketplace
+# Pirate Market
 # CSC 405 Sp 26'
 # Created by Day Ekoi - Iteration 3
 # Updated by James Williams - 10/26/26 - listings need a category now. Added build_listing_fields() so the

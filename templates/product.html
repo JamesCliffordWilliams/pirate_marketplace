@@ -113,6 +113,12 @@
                 <span class="pm-muted">Visit store</span>
             </span>
         </a>
+        
+        {# Added by Aniya Hopson 12/2/26 - buyers can message the seller about this listing #}
+        {% if viewer_id and viewer_id != storefront.owner_id %}
+        <a class="pm-btn pm-btn--secondary"
+           href="{{ url_for('messages_page', to=storefront.owner_id, name=storefront.brand_name, listing=listing.id) }}">Message seller</a>
+        {% endif %}
 
         <dl class="pm-product__details">
             {% if listing.category %}

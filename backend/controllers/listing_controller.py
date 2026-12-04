@@ -1,4 +1,4 @@
-# The Vault Campus Marketplace
+# Pirate Market
 # CSC 405 Sp 26'
 # Created by Day Ekoi - Iteration 3 
 # Dates: 2/25-2/26
@@ -23,6 +23,7 @@ All system rules + permission checks happen in services/listing_service.py.
 
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import RequestEntityTooLarge  # Added by James Williams 10/26/26
+from utils.current_user import get_session_user  # Added by Aniya Hopson 12/2/26
 
 from services.listing_service import (
     create_listing_service,
@@ -53,24 +54,9 @@ listing_bp = Blueprint("listing_bp", __name__, url_prefix="/api")
 
 
 def get_current_user():
-    """
-    Temporary user identity method (until real auth is connected):
-    Read user from headers.
-
-    Required header for protected routes:
-      X-User-Id: <int>
-
-    """
-    user_id = request.headers.get("X-User-Id")
-    role = request.headers.get("X-User-Role", "user")
-
-    if not user_id:
-        return None
-
-    try:
-        return {"id": int(user_id), "role": role}
-    except Exception:
-        return None
+    # Updated by Aniya Hopson 12/2/26 - reads the logged-in user from the session instead of
+    # the X-User-Id / X-User-Role headers, which anyone could fake
+    return get_session_user()
 
 
 # __________________________________________________________

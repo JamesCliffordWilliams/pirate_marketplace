@@ -122,6 +122,32 @@ def unread_count(user_id): #How many unread messages this user has
     conn.close()
     return count
 
+# Added by Aniya Hopson 12/2/26 - who sells this listing (the storefront owner), or None
+def listing_owner_id(listing_id):
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT s.owner_id FROM listings l
+        JOIN storefronts s ON s.id = l.storefront_id
+        WHERE l.id = %s;""",
+        (listing_id,))
+    row = cur.fetchone()
+    cur.close()
+    conn.close()
+    return row[0] if row else None
+
+# Added by Aniya Hopson 12/2/26 - listing titles for a group of listing IDs, as {id: title}
+def get_listing_titles(listing_ids):
+    if not listing_ids:
+        return {}
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT id, title FROM listings WHERE id = ANY(%s);", (list(listing_ids),))
+    titles = {row[0]: row[1] for row in cur.fetchall()}
+    cur.close()
+    conn.close()
+    return titles
+
 def _row_to_dict(row):
     """
     Converts a raw database tuple into a dictionary.

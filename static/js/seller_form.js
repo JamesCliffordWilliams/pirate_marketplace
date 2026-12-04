@@ -102,7 +102,7 @@
     }
 
     async function renderPreview(container, { title, price, image, store }) {
-        const tile = await VaultListingCard.create({
+        const tile = await PirateListingCard.create({
             id: 0,
             title: title || "Listing name",
             price: price || 0,

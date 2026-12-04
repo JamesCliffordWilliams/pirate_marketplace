@@ -1,7 +1,7 @@
 /*
     create_storefront.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by Day Ekoi - Iteration 4 - 3/22/2026
     Updated by Day Ekoi - Iteration 5 4/9/26
@@ -207,7 +207,7 @@ form.addEventListener("submit", window.ImageUploader.guardSubmit(form, "Creating
             return;
         }
 
-        VaultListingCard.showToast("Storefront created");
+        PirateListingCard.showToast("Storefront created");
         window.setTimeout(() => { window.location.href = "/storefronts/dashboard"; }, 700);
         return true;
 

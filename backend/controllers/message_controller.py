@@ -29,6 +29,9 @@ def send_message():
     receiver_id = data.get("receiver_id") # Check the shape of the input before using it
     if not isinstance(receiver_id, int):
         return jsonify ({"error": "receiver_id must be an integer"}), 400
+    listing_id = data.get("listing_id")  # Added by Aniya Hopson 12/2/26 - optional, but must be a number
+    if listing_id is not None and (not isinstance(listing_id, int) or isinstance(listing_id, bool)):
+        return jsonify ({"error": "listing_id must be an integer"}), 400
     ok, msg, result = service.send(uid, receiver_id, data.get("body"), data.get("listing_id")) #Hand off to the service 
     return (jsonify(result), 201) if ok else (jsonify({"error": msg}), 400)
 

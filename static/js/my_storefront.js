@@ -1,7 +1,7 @@
 /*
     my_storefront.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     CSC 405 Sp 26'
     Created by Day Ekoi - Iteration 4 - 3/22/2026
     Implemented & Updated by Day Ekoi - Iteration 5 - 4/9/2026
@@ -88,10 +88,10 @@ edit, hide, delete and add listings, and to edit, view or deactivate the storefr
             const response = await fetch(path, { method, headers: authHeaders() });
             const result = await response.json().catch(() => ({}));
             if (!response.ok) throw new Error(result.error || failMessage);
-            VaultListingCard.showToast(doneMessage);
+            PirateListingCard.showToast(doneMessage);
             await loadMyStorefront();
         } catch (error) {
-            VaultListingCard.showToast(error.message || failMessage, "error");
+            PirateListingCard.showToast(error.message || failMessage, "error");
         }
     }
 
@@ -103,8 +103,8 @@ edit, hide, delete and add listings, and to edit, view or deactivate the storefr
         const photo = el("div", "pm-listing-row__photo");
         const img = el("img");
         img.alt = "";
-        img.src = item.image_url || VaultListingCard.PLACEHOLDER_IMAGE;
-        img.addEventListener("error", () => { img.src = VaultListingCard.PLACEHOLDER_IMAGE; }, { once: true });
+        img.src = item.image_url || PirateListingCard.PLACEHOLDER_IMAGE;
+        img.addEventListener("error", () => { img.src = PirateListingCard.PLACEHOLDER_IMAGE; }, { once: true });
         photo.appendChild(img);
 
         const main = el("div", "pm-listing-row__main");
@@ -205,7 +205,7 @@ edit, hide, delete and add listings, and to edit, view or deactivate the storefr
             const img = el("img");
             img.src = url;
             img.alt = "";
-            img.addEventListener("error", () => VaultListingCard.dropCoverPhoto(img), { once: true });
+            img.addEventListener("error", () => PirateListingCard.dropCoverPhoto(img), { once: true });
             return img;
         }));
 
@@ -225,10 +225,10 @@ edit, hide, delete and add listings, and to edit, view or deactivate the storefr
                 const res = await fetch(`/api/storefronts/${storefront.id}/deactivate`, { method: "PATCH", headers: authHeaders() });
                 const result = await res.json().catch(() => ({}));
                 if (!res.ok) throw new Error(result.error || "Couldn't deactivate the storefront.");
-                VaultListingCard.showToast("Storefront deactivated");
+                PirateListingCard.showToast("Storefront deactivated");
                 await loadMyStorefront();
             } catch (error) {
-                VaultListingCard.showToast(error.message, "error");
+                PirateListingCard.showToast(error.message, "error");
             }
         };
     }

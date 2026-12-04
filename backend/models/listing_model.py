@@ -1,4 +1,4 @@
-# The Vault Campus Marketplace
+# Pirate Market
 # CSC 405 Sp 26'
 # Created by Day Ekoi - Iteration 3
 # Updated by Day Ekoi - Iteration 5 - 4/20/26 - added primary image JOIN to get_listings_by_storefront_id
@@ -54,6 +54,32 @@ BROWSE_SORTS = {
     "price_asc": "l.price ASC",
     "price_desc": "l.price DESC",
 }
+#Security validate the listing query inputs - Cletus Hyacinth
+MAX_BROWSE_LIMIT = 200
+MAX_BROWSE_OFFSET = 4_800_000
+MAX_LISTING_ID =2_147_483_647
+
+def validate_browse_inputs(category_ids=None, listing_ids=None, limit=24, offset=0):
+ """reject the invalid listing filters before the database queries"""
+
+ if type(limit) is not int or not 1<= limit <= MAX_BROWSE_LIMIT:
+    raise ValueError("Invalid listing limit")
+ if type(offset)is not int or not 0<= offset <= MAX_BROWSE_OFFSET:
+    raise ValueError("Invalid listing offset")
+ for ids in (category_ids, listing_ids):
+     if ids is None:
+         continue
+     if not isinstance(ids, (list, tuple, set)):
+        raise ValueError("Invalid listing filter. ")
+     if len(ids) > MAX_BROWSE_LIMIT:
+         raise ValueError("Too many listing ID's")
+     for item_id in ids:
+         if type (item_id)is not int or not 1 <= item_id <=MAX_LISTING_ID:
+             raise ValueError("Invalid listing and or category ID")
+
+ #for len(ids) > MAX_BROWSE_LIMIT:
+    # raise ValueError("Too many listing ID's")
+
 
 
 def _category_info(category_id, slug, name, parent_slug, parent_name):
@@ -537,6 +563,13 @@ def browse_public_listings(category_ids=None, sort="newest", limit=24, offset=0,
     Each listing comes with its images, sizes, storefront and category so the page doesn't need extra requests.
     listing_ids limits it to those listings, and available_only skips anything sold out.
     """
+    #Added by Cletus Hyacinth- Security validation
+    validate_browse_inputs(
+        category_ids=category_ids,
+        listing_ids=listing_ids,
+        limit=limit,
+        offset=offset,
+    )
     # Added by James Williams 10/26/26
     if listing_ids is not None and len(listing_ids) == 0:
         return [], 0

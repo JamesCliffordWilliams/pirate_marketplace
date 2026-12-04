@@ -1,7 +1,7 @@
 /*
     image_uploader.js
 
-    The Vault Campus Marketplace
+    Pirate Market
     Created by James Williams - 10/26/26
     Updated by James Williams - 10/26/26 - you can pick several photos at once now
     This is the shared photo picker for the listing, storefront and returns forms.
