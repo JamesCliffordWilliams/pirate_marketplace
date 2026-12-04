@@ -6,7 +6,7 @@ Routes for the returns page and return request submission.
 
 from flask import Blueprint, jsonify, render_template, request, redirect, url_for, session
 
-from services.return_service import create_return_service
+from services.return_service import create_return_service, check_return_order
 
 from utils.current_user import get_session_user  # Added by Aniya Hopson 12/2/26
 
@@ -33,6 +33,13 @@ def submit_return():
 
     data = request.form.to_dict() if request.form else (request.get_json(silent=True) or {})
     damage_image_url = None
+
+    # Added by James Williams 12/3/26 - check the order is the buyer's before uploading the photo,
+    # so a rejected return doesn't leave an unused image in S3
+    try:
+        check_return_order(current_user, data)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
 
     if "damage_image" in request.files and request.files["damage_image"].filename:
         from utils.s3 import upload_image_to_s3
