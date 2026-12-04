@@ -7,6 +7,25 @@ Handles database operations for marketplace return requests.
 from db import get_connection
 
 
+# Added by James Williams 12/3/26 - returns must point at one of the buyer's own orders
+def find_buyer_order_number(user_id, order_number):
+    """Returns the order's confirmation number if this user placed it, otherwise None.
+    Matching ignores upper/lower case, so "pm-261203-ab12cd" finds "PM-261203-AB12CD"."""
+    conn = get_connection()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            SELECT confirmation_number FROM orders
+            WHERE user_id = %s AND UPPER(confirmation_number) = UPPER(%s)
+            LIMIT 1;
+        """, (user_id, order_number))
+        row = cur.fetchone()
+        return row[0] if row else None
+    finally:
+        cur.close()
+        conn.close()
+
+
 def create_return_record(user_id, order_number, reason, has_damage, damage_image_url=None, status="pending"):
     conn = get_connection()
     cur = conn.cursor()
