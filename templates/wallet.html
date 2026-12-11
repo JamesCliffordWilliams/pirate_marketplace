@@ -406,9 +406,6 @@ async function currentBalance() {
     return Number(data.balance) || 0;
 }
 
-document.getElementById("withdrawForm").addEventListener("submit", event => {
-    submitWalletAction(event, "withdraw");
-});
 // Saved Payment Methods - Elisa Earls
 
 async function loadSavedCards() {
